@@ -42,8 +42,9 @@
         .btn-redeem { background: var(--accent); color: white; border: none; padding: 7px 11px; border-radius: 8px; font-weight: 600; font-size: 0.78rem; cursor: pointer; }
         .search-box { display: flex; gap: 6px; margin-bottom: 10px; }
         .search-box input { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #334155; background: var(--card-bg); color: white; font-size: 0.85rem; }
-        .dict-result { background: var(--card-bg); padding: 12px; border-radius: 12px; border: 1px solid #334155; font-size: 0.82rem; line-height: 1.45; margin-bottom: 12px; min-height: 70px; color: #e2e8f0; }
+        .dict-result { background: var(--card-bg); padding: 12px; border-radius: 12px; border: 1px solid #334155; font-size: 0.82rem; line-height: 1.45; margin-bottom: 12px; min-height: 68px; color: #e2e8f0; }
         .whitelist-badge { display: inline-block; background: rgba(16, 185, 129, 0.15); color: var(--primary); font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; margin-bottom: 8px; font-weight: 600; }
+        .site-btn { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 7px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
         .class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
         .desk { background: var(--card-bg); border: 1px solid #334155; padding: 10px 6px; border-radius: 12px; text-align: center; font-size: 0.72rem; }
         .desk.active-pod { border-color: var(--primary); background: rgba(16, 185, 129, 0.1); }
@@ -69,43 +70,53 @@
                 <div class="status-label" id="statusLabel">Ready to Focus (+1 FC / 15s)</div>
             </div>
             <button class="btn-main" id="toggleBtn" onclick="toggleFocus()">Start Focus Mode</button>
-            <div class="alert-box" id="alertBox">⚠️ <strong>Distraction Detected!</strong> You left the app. Streak reset!</div>
+            <div class="alert-box" id="alertBox">⚠️ <strong>Distraction Detected!</strong> You opened a non-whitelisted app. Streak reset!</div>
         </div>
 
-        <!-- TAB 2: BUILT-IN TRANSLATOR & DICTIONARY -->
+        <!-- TAB 2: WHITELISTED STUDY TOOLS -->
         <div id="tab-tools" class="tab-content">
-            <div class="whitelist-badge">✅ Built-In Safe Zone • Timer Keeps Running</div>
-            <div class="section-title">In-App Translator &amp; Dictionary</div>
-            <p style="font-size:0.75rem;color:#94a3b8;margin-bottom:8px;">Use this built-in tool instead of leaving the app so you don't lose your Focus streak!</p>
+            <div class="whitelist-badge">✅ Whitelisted Zone • Focus Timer Protected</div>
+            <div class="section-title">Instant EN ↔ TR Dictionary</div>
             <div class="search-box">
-                <input type="text" id="wordInput" placeholder="Type English word or phrase...">
-                <button class="btn-redeem" onclick="translateAndDefine()">Translate</button>
+                <input type="text" id="wordInput" placeholder="Type word (e.g. sustainable)...">
+                <button class="btn-redeem" onclick="translateAndDefine()">Search</button>
             </div>
-            <div class="dict-result" id="dictResult">Result will appear here (Turkish translation + English definition).</div>
+            <div class="dict-result" id="dictResult">Enter any English word above for instant Turkish translation &amp; Oxford-style definition.</div>
             
-            <div class="section-title" style="font-size:0.9rem;">Whitelisted Study Modes</div>
-            <div class="reward-card"><div class="reward-info"><h4>🌐 EN ↔ TR Instant Translator</h4><p>Built-in • No focus penalty</p></div><span style="color:#10b981;font-size:0.75rem;font-weight:700;">ACTIVE</span></div>
-            <div class="reward-card"><div class="reward-info"><h4>📖 Oxford / Cambridge Lookup</h4><p>Built-in • Academic definitions</p></div><span style="color:#10b981;font-size:0.75rem;font-weight:700;">ACTIVE</span></div>
+            <div class="section-title" style="font-size:0.9rem;">Allowed External Study Sites</div>
+            <p style="font-size:0.73rem;color:#94a3b8;margin-bottom:8px;">Opening these sites pauses distraction penalty for 60s:</p>
+            <div class="reward-card">
+                <div class="reward-info"><h4>🌐 Google Translate</h4><p>Whitelisted • Safe to open</p></div>
+                <button class="site-btn" onclick="openAllowedSite('https://google.com')">Open Safe</button>
+            </div>
+            <div class="reward-card">
+                <div class="reward-info"><h4>📖 Cambridge Dictionary</h4><p>Whitelisted • Safe to open</p></div>
+                <button class="site-btn" onclick="openAllowedSite('https://cambridge.org')">Open Safe</button>
+            </div>
+            <div class="reward-card">
+                <div class="reward-info"><h4>📚 Tureng EN-TR</h4><p>Whitelisted • Safe to open</p></div>
+                <button class="site-btn" onclick="openAllowedSite('https://tureng.com')">Open Safe</button>
+            </div>
         </div>
 
-        <!-- TAB 3: REWARDS (HIGH GOALS) -->
+        <!-- TAB 3: REWARDS (1 MONTH = 3,600 FC) -->
         <div id="tab-rewards" class="tab-content">
-            <div class="section-title">Student Perks &amp; Sponsors</div>
+            <div class="section-title">Monthly Student Rewards</div>
             <div class="reward-card">
-                <div class="reward-info"><h4>🎧 Spotify / Apple Music (1 Mo)</h4><p>Student Promo Code • <strong>1,500 FC</strong></p></div>
-                <button class="btn-redeem" onclick="redeem(1500, 'Spotify / Apple Music')">1,500 FC</button>
+                <div class="reward-info"><h4>🎧 Spotify / Apple Music (1 Mo)</h4><p>4 Weeks Focus Goal • <strong>3,600 FC</strong></p></div>
+                <button class="btn-redeem" onclick="redeem(3600, 'Spotify / Apple Music (1 Mo)')">3,600 FC</button>
             </div>
             <div class="reward-card">
-                <div class="reward-info"><h4>📶 +5 GB Free Mobile Data</h4><p>Telecom Youth Partner • <strong>1,200 FC</strong></p></div>
-                <button class="btn-redeem" onclick="redeem(1200, '+5 GB Mobile Data')">1,200 FC</button>
+                <div class="reward-info"><h4>📶 +5 GB Free Mobile Data</h4><p>Telecom Youth Partner • <strong>2,400 FC</strong></p></div>
+                <button class="btn-redeem" onclick="redeem(2400, '+5 GB Mobile Data')">2,400 FC</button>
             </div>
             <div class="reward-card">
-                <div class="reward-info"><h4>🍔 150 TL Food Delivery Coupon</h4><p>Yemeksepeti / Getir • <strong>2,000 FC</strong></p></div>
-                <button class="btn-redeem" onclick="redeem(2000, '150 TL Food Coupon')">2,000 FC</button>
+                <div class="reward-info"><h4>🍔 150 TL Food Delivery Coupon</h4><p>Yemeksepeti / Getir • <strong>3,000 FC</strong></p></div>
+                <button class="btn-redeem" onclick="redeem(3000, '150 TL Food Coupon')">3,000 FC</button>
             </div>
             <div class="reward-card">
-                <div class="reward-info"><h4>📚 Library Exam Week VIP Seat</h4><p>Full Week Priority Desk • <strong>2,500 FC</strong></p></div>
-                <button class="btn-redeem" onclick="redeem(2500, 'Library VIP Seat')">2,500 FC</button>
+                <div class="reward-info"><h4>📚 Library Exam Week VIP Seat</h4><p>Full Week Priority Desk • <strong>1,800 FC</strong></p></div>
+                <button class="btn-redeem" onclick="redeem(1800, 'Library VIP Seat')">1,800 FC</button>
             </div>
         </div>
 
@@ -126,14 +137,14 @@
 
     <div class="nav-bar">
         <button class="nav-btn active" onclick="switchTab('focus', this)">⏱️ Focus</button>
-        <button class="nav-btn" onclick="switchTab('tools', this)">🌐 Translate</button>
+        <button class="nav-btn" onclick="switchTab('tools', this)">🌐 Study Tools</button>
         <button class="nav-btn" onclick="switchTab('rewards', this)">🎁 Rewards</button>
         <button class="nav-btn" onclick="switchTab('map', this)">🏫 Map</button>
     </div>
 </div>
 
 <script>
-    let isFocusing = false, seconds = 0, coins = 15, timerInterval = null;
+    let isFocusing = false, seconds = 0, coins = 15, timerInterval = null, whitelistPass = false;
     function formatTime(sec) {
         return Math.floor(sec / 60).toString().padStart(2, '0') + ':' + (sec % 60).toString().padStart(2, '0');
     }
@@ -169,31 +180,38 @@
             document.getElementById('alertBox').style.display = 'block';
         } else { circle.className = 'timer-circle'; label.textContent = 'Session Completed!'; }
     }
-    document.addEventListener('visibilitychange', () => { if (document.hidden && isFocusing) stopSession(true); });
+    function openAllowedSite(url) {
+        whitelistPass = true;
+        window.open(url, '_blank');
+        setTimeout(() => { whitelistPass = false; }, 60000);
+    }
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && isFocusing && !whitelistPass) { stopSession(true); }
+    });
     async function translateAndDefine() {
         const query = document.getElementById('wordInput').value.trim();
         const resBox = document.getElementById('dictResult');
         if (!query) return;
-        resBox.innerHTML = 'Translating & searching...';
+        resBox.innerHTML = 'Searching...';
         let trText = '', enDef = '';
         try {
             const trRes = await fetch('https://translated.net' + encodeURIComponent(query) + '&langpair=en|tr');
             const trData = await trRes.json();
             trText = trData.responseData.translatedText;
-        } catch (e) { trText = 'Translation unavailable'; }
+        } catch (e) { trText = 'Check internet connection'; }
         try {
             const dictRes = await fetch('https://dictionaryapi.dev' + encodeURIComponent(query.split(' ')[0]));
             const dictData = await dictRes.json();
             enDef = dictData[0].meanings[0].definitions[0].definition;
         } catch (e) { enDef = ''; }
-        resBox.innerHTML = `<div style="margin-bottom:6px;"><strong style="color:#10b981;">🇹🇷 Turkish:</strong> ${trText}</div>` +
+        resBox.innerHTML = `<div style="margin-bottom:5px;"><strong style="color:#10b981;">🇹🇷 Turkish:</strong> ${trText}</div>` +
                            (enDef ? `<div><strong style="color:#6366f1;">🇬🇧 Definition:</strong> ${enDef}</div>` : '');
     }
     function redeem(cost, item) {
         if (coins >= cost) {
             coins -= cost; document.getElementById('coinCount').textContent = coins;
             alert('🎉 Redeemed: ' + item + '\nCode: FOCUS-' + Math.floor(1000 + Math.random() * 9000));
-        } else { alert('❌ Need ' + (cost - coins) + ' more FocusCoins! Keep focusing in class.'); }
+        } else { alert('❌ Need ' + (cost - coins) + ' more FocusCoins! (1 Month Goal: 3,600 FC)'); }
     }
     function switchTab(tab, btn) {
         document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
