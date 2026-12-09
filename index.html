@@ -54,7 +54,7 @@
         .nav-btn.active { background: rgba(16, 185, 129, 0.15); color: var(--primary); }
     </style>
 </head>
-<body>
+    <body>
 <div class="phone-frame">
     <div class="header">
         <div class="logo">⚡ Focus<span>Pod</span></div>
@@ -62,7 +62,6 @@
     </div>
 
     <div class="content-area">
-        <!-- TAB 1: FOCUS -->
         <div id="tab-focus" class="tab-content active">
             <div class="pod-status">Connected to <strong>Desk Pod #04</strong> • English Prep</div>
             <div class="timer-circle" id="timerCircle">
@@ -73,7 +72,6 @@
             <div class="alert-box" id="alertBox">⚠️ <strong>Distraction Detected!</strong> You opened a non-whitelisted app. Streak reset!</div>
         </div>
 
-        <!-- TAB 2: WHITELISTED STUDY TOOLS -->
         <div id="tab-tools" class="tab-content">
             <div class="whitelist-badge">✅ Whitelisted Zone • Focus Timer Protected</div>
             <div class="section-title">Instant EN ↔ TR Dictionary</div>
@@ -86,7 +84,7 @@
             <div class="section-title" style="font-size:0.9rem;">Allowed External Study Sites</div>
             <p style="font-size:0.73rem;color:#94a3b8;margin-bottom:8px;">Opening these sites pauses distraction penalty for 60s:</p>
             <div class="reward-card">
-                <div class="reward-info"><h4>🌐 Google Translate</h4><p>Whitelisted • Safe to open</p></div>
+                <div class="reward-info"><h4>🌐 Google Translate (EN-TR)</h4><p>Whitelisted • Safe to open</p></div>
                 <button class="site-btn" onclick="openAllowedSite('https://google.com')">Open Safe</button>
             </div>
             <div class="reward-card">
@@ -99,7 +97,6 @@
             </div>
         </div>
 
-        <!-- TAB 3: REWARDS (1 MONTH = 3,600 FC) -->
         <div id="tab-rewards" class="tab-content">
             <div class="section-title">Monthly Student Rewards</div>
             <div class="reward-card">
@@ -120,7 +117,6 @@
             </div>
         </div>
 
-        <!-- TAB 4: CLASS MAP -->
         <div id="tab-map" class="tab-content">
             <div class="section-title">Live Classroom Pod Status</div>
             <div class="board-bar">SMART BOARD / INSTRUCTOR</div>
@@ -222,3 +218,4 @@
 </script>
 </body>
 </html>
+
