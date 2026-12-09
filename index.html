@@ -163,19 +163,29 @@
             }, 1000);
         } else { stopSession(false); }
     }
-    function stopSession(distracted) {
+       function stopSession(distracted) {
         isFocusing = false; clearInterval(timerInterval); seconds = 0;
         document.getElementById('timeDisplay').textContent = '00:00';
         const circle = document.getElementById('timerCircle'), btn = document.getElementById('toggleBtn'),
-              label = document.getElementById('statusLabel'), podSt = document.getElementById('myPodStatus');
+              label = document.getElementById('statusLabel'), podSt = document.getElementById('myPodStatus'),
+              alertBox = document.getElementById('alertBox');
         btn.textContent = 'Start Focus Mode'; btn.className = 'btn-main';
         podSt.textContent = 'Idle'; podSt.style.color = '#94a3b8';
         document.getElementById('myDeskCard').classList.remove('active-pod');
         if (distracted) {
-            circle.className = 'timer-circle warning'; label.textContent = 'Session Broken!';
-            document.getElementById('alertBox').style.display = 'block';
-        } else { circle.className = 'timer-circle'; label.textContent = 'Session Completed!'; }
+            const lostCoins = Math.ceil(coins / 2);
+            coins = Math.floor(coins / 2);
+            document.getElementById('coinCount').textContent = coins;
+            circle.className = 'timer-circle warning';
+            label.textContent = '50% Points Lost!';
+            alertBox.innerHTML = `⚠️ <strong>Distraction Detected!</strong> You lost <strong>${lostCoins} FC (50%)</strong> for leaving the study zone!`;
+            alertBox.style.display = 'block';
+        } else {
+            circle.className = 'timer-circle';
+            label.textContent = 'Session Completed!';
+        }
     }
+
     function openAllowedSite(url) {
         whitelistPass = true;
         window.open(url, '_blank');
