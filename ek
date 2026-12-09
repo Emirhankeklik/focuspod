@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusPod - Smart Classroom</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #10b981;
+            --danger: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+        body { background: #020617; color: var(--text-main); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .phone-frame { width: 100%; max-width: 400px; min-height: 100vh; background: var(--bg-dark); display: flex; flex-direction: column; justify-content: space-between; padding: 20px; }
+        @media (min-width: 450px) { .phone-frame { min-height: 750px; border-radius: 32px; border: 5px solid #334155; } }
+        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 15px; border-bottom: 1px solid #334155; }
+        .logo { font-size: 1.3rem; font-weight: 800; }
+        .logo span { color: var(--primary); }
+        .coin-badge { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--primary); color: var(--primary); padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 0.9rem; }
+        .content-area { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 15px 0; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .pod-status { text-align: center; background: var(--card-bg); padding: 10px; border-radius: 12px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+        .pod-status strong { color: var(--primary); }
+        .timer-circle { width: 210px; height: 210px; border-radius: 50%; border: 6px solid #334155; margin: 0 auto 25px; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: 0.3s; }
+        .timer-circle.focusing { border-color: var(--primary); box-shadow: 0 0 30px rgba(16, 185, 129, 0.3); }
+        .timer-circle.warning { border-color: var(--danger); box-shadow: 0 0 30px rgba(239, 68, 68, 0.4); }
+        .time-display { font-size: 2.6rem; font-weight: 800; }
+        .status-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 5px; }
+        .btn-main { width: 100%; padding: 15px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; background: var(--primary); color: #020617; }
+        .btn-main.stop { background: var(--danger); color: white; }
+        .alert-box { margin-top: 15px; padding: 12px; border-radius: 12px; background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; font-size: 0.85rem; text-align: center; display: none; }
+        .section-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+        .reward-card { background: var(--card-bg); padding: 12px; border-radius: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #334155; }
+        .reward-info h4 { font-size: 0.9rem; margin-bottom: 3px; }
+        .reward-info p { font-size: 0.75rem; color: var(--text-muted); }
+        .btn-redeem { background: var(--accent); color: white; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 0.8rem; cursor: pointer; }
+        .class-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; }
+        .desk { background: var(--card-bg); border: 1px solid #334155; padding: 12px 6px; border-radius: 12px; text-align: center; font-size: 0.75rem; }
+        .desk.active-pod { border-color: var(--primary); background: rgba(16, 185, 129, 0.1); }
+        .board-bar { background: #334155; text-align: center; padding: 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 15px; }
+        .nav-bar { display: flex; justify-content: space-around; background: var(--card-bg); padding: 10px; border-radius: 18px; margin-top: 15px; }
+        .nav-btn { background: none; border: none; color: var(--text-muted); font-size: 0.85rem; font-weight: 600; cursor: pointer; padding: 6px 12px; border-radius: 10px; }
+        .nav-btn.active { background: rgba(16, 185, 129, 0.15); color: var(--primary); }
+    </style>
+</head>
+<body>
+<div class="phone-frame">
+    <div class="header">
+        <div class="logo">⚡ Focus<span>Pod</span></div>
+        <div class="coin-badge">🪙 <span id="coinCount">120</span> FC</div>
+    </div>
+
+    <div class="content-area">
+        <div id="tab-focus" class="tab-content active">
+            <div class="pod-status">Connected to <strong>Desk Pod #04</strong> • English Prep</div>
+            <div class="timer-circle" id="timerCircle">
+                <div class="time-display" id="timeDisplay">00:00</div>
+                <div class="status-label" id="statusLabel">Ready to Focus</div>
+            </div>
+            <button class="btn-main" id="toggleBtn" onclick="toggleFocus()">Start Focus Mode</button>
+            <div class="alert-box" id="alertBox">⚠️ <strong>Distraction Detected!</strong> You left the app. Streak reset!</div>
+        </div>
+
+        <div id="tab-rewards" class="tab-content">
+            <div class="section-title">Student Perks &amp; Sponsors</div>
+            <div class="reward-card">
+                <div class="reward-info"><h4>🎧 Spotify / Apple Music (1 Mo)</h4><p>Student Promo Code • 150 FC</p></div>
+                <button class="btn-redeem" onclick="redeem(150, 'Spotify / Apple Music')">Redeem</button>
+            </div>
+            <div class="reward-card">
+                <div class="reward-info"><h4>📶 +2 GB Free Mobile Data</h4><p>Telecom Youth Partner • 130 FC</p></div>
+                <button class="btn-redeem" onclick="redeem(130, '+2 GB Mobile Data')">Redeem</button>
+            </div>
+            <div class="reward-card">
+                <div class="reward-info"><h4>🍔 75 TL Food Delivery Coupon</h4><p>Yemeksepeti / Getir • 200 FC</p></div>
+                <button class="btn-redeem" onclick="redeem(200, '75 TL Food Coupon')">Redeem</button>
+            </div>
+            <div class="reward-card">
+                <div class="reward-info"><h4>📚 Library Exam Week VIP Seat</h4><p>Priority Reservation • 100 FC</p></div>
+                <button class="btn-redeem" onclick="redeem(100, 'Library VIP Seat')">Redeem</button>
+            </div>
+        </div>
+
+        <div id="tab-map" class="tab-content">
+            <div class="section-title">Live Classroom Pod Status</div>
+            <div class="board-bar">SMART BOARD / INSTRUCTOR</div>
+            <div class="class-grid">
+                <div class="desk active-pod">Pod #01<br><strong style="color:#10b981">Focused</strong></div>
+                <div class="desk active-pod">Pod #02<br><strong style="color:#10b981">Focused</strong></div>
+                <div class="desk">Pod #03<br><span style="color:#94a3b8">Idle</span></div>
+                <div class="desk" id="myDeskCard">Pod #04 (You)<br><strong id="myPodStatus" style="color:#94a3b8">Idle</strong></div>
+                <div class="desk active-pod">Pod #05<br><strong style="color:#10b981">Focused</strong></div>
+                <div class="desk">Pod #06<br><span style="color:#94a3b8">Idle</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <button class="nav-btn active" onclick="switchTab('focus', this)">⏱️ Focus</button>
+        <button class="nav-btn" onclick="switchTab('rewards', this)">🎁 Rewards</button>
+        <button class="nav-btn" onclick="switchTab('map', this)">🏫 Class Map</button>
+    </div>
+</div>
+
+<script>
+    let isFocusing = false, seconds = 0, coins = 120, timerInterval = null;
+    function formatTime(sec) {
+        return Math.floor(sec / 60).toString().padStart(2, '0') + ':' + (sec % 60).toString().padStart(2, '0');
+    }
+    function toggleFocus() {
+        const circle = document.getElementById('timerCircle'), btn = document.getElementById('toggleBtn'),
+              label = document.getElementById('statusLabel'), podSt = document.getElementById('myPodStatus'),
+              desk = document.getElementById('myDeskCard');
+        if (!isFocusing) {
+            isFocusing = true;
+            document.getElementById('alertBox').style.display = 'none';
+            circle.className = 'timer-circle focusing';
+            btn.textContent = 'End Focus Session'; btn.className = 'btn-main stop';
+            label.textContent = 'Phone Locked • Earning Coins...';
+            podSt.textContent = 'Focused'; podSt.style.color = '#10b981';
+            desk.classList.add('active-pod');
+            timerInterval = setInterval(() => {
+                seconds++;
+                document.getElementById('timeDisplay').textContent = formatTime(seconds);
+                if (seconds % 3 === 0) { coins++; document.getElementById('coinCount').textContent = coins; }
+            }, 1000);
+        } else { stopSession(false); }
+    }
+    function stopSession(distracted) {
+        isFocusing = false; clearInterval(timerInterval); seconds = 0;
+        document.getElementById('timeDisplay').textContent = '00:00';
+        const circle = document.getElementById('timerCircle'), btn = document.getElementById('toggleBtn'),
+              label = document.getElementById('statusLabel'), podSt = document.getElementById('myPodStatus');
+        btn.textContent = 'Start Focus Mode'; btn.className = 'btn-main';
+        podSt.textContent = 'Idle'; podSt.style.color = '#94a3b8';
+        document.getElementById('myDeskCard').classList.remove('active-pod');
+        if (distracted) {
+            circle.className = 'timer-circle warning'; label.textContent = 'Session Broken!';
+            document.getElementById('alertBox').style.display = 'block';
+        } else { circle.className = 'timer-circle'; label.textContent = 'Session Completed!'; }
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden && isFocusing) stopSession(true); });
+    function redeem(cost, item) {
+        if (coins >= cost) {
+            coins -= cost; document.getElementById('coinCount').textContent = coins;
+            alert('🎉 Redeemed: ' + item + '\nCode: FOCUS-' + Math.floor(1000 + Math.random() * 9000));
+        } else { alert('❌ Need ' + (cost - coins) + ' more FocusCoins!'); }
+    }
+    function switchTab(tab, btn) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        btn.classList.add('active');
+    }
+</script>
+</body>
+</html>
